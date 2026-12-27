@@ -1,0 +1,110 @@
+/*
+ * ISSOR design tokens.
+ *
+ * Three materials, each with one meaning:
+ *   - verdigris, the deep green copper turns to: ISSOR's own room, where the work happens
+ *   - white paper: only ever the customer's documents, or a report that will leave the building
+ *   - copper: settled by an engineer, energised, or the control that moves the work forward
+ *
+ * Marker yellow appears on paper and in the wire that ties a component to its sentence, nowhere
+ * else. Red is a contradiction, ice blue is something the tender does not say. A status colour
+ * always comes with a word or a shape.
+ */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* One variable family, used by width the way a nameplate is engraved: tight and tall for
+     ratings and titles, normal for reading. */
+  --font: "Archivo", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --plate: 66%;
+  --title: 74%;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14.5px;
+  --fs-lg: 17px;
+  --fs-xl: 23px;
+  --fs-2xl: 46px;
+  --lh: 1.5;
+
+  /* Verdigris, from the shadow under the plinth to the light on the wall */
+  --deep: #062122;
+  --ground: #0a2f30;
+  --raised: #0f3d3d;
+  --lifted: #164e4d;
+  --edge: #22605d;
+  --edge-strong: #4d8f89;
+  --surface: var(--raised);
+  --wall: radial-gradient(75% 85% at 52% 34%, #1a6561 0%, #0e4344 48%, #072627 100%);
+
+  --panel-050: #134646;
+  --panel-100: var(--ground);
+  --panel-200: #0d3737;
+  --panel-300: var(--edge);
+  --panel-400: var(--edge-strong);
+
+  --ink: #f1f7f3;
+  --ink-2: #c9dcd6;
+  --ink-3: #9dbdb6;
+  --ink-4: #6f9a94;
+  --rule: #22605d;
+  --rule-soft: #194f4d;
+
+  --copper: #f2995f;
+  --copper-deep: #ffb688;
+  --copper-bright: #ffc7a2;
+  --copper-soft: #1f5450;
+  --on-copper: #2a1105;
+
+  --marker: #ffe14a;
+  --marker-soft: #fff3b0;
+  --marker-line: #b99700;
+
+  --verified: #ffb98f;   --verified-soft: rgb(242 153 95 / 0.17);  --verified-fill: #f2995f;
+  --review: #f3cd74;     --review-soft: rgb(236 186 72 / 0.15);    --review-fill: #dcae3c;
+  --info: #c3e2fb;       --info-soft: rgb(150 205 250 / 0.14);     --info-fill: #8cc6f2;
+  --conflict: #ffa6aa;   --conflict-soft: rgb(243 92 104 / 0.18);  --conflict-fill: #f2616c;
+  --neutral: #c9dcd6;    --neutral-soft: rgb(255 255 255 / 0.08);  --neutral-fill: #6f9a94;
+  --rejected: #9dbdb6;   --rejected-soft: transparent;             --rejected-fill: #48736e;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 36px;
+  --radius: 3px;
+  --focus: 0 0 0 2px var(--deep), 0 0 0 4px #fff;
+  --lift: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 2px 3px rgb(2 16 16 / 0.35), 0 22px 48px rgb(2 16 16 / 0.42);
+
+  --fast: 120ms;
+  --slow: 280ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --top-h: 74px;
+  --pad: 34px;
+}
+
+/* Everything printed on paper: tender pages, the report. */
+.on-paper {
+  color-scheme: light;
+  --surface: #fff; --ground: #fff;
+  --panel-050: #f4f6f4; --panel-100: #eef1ee; --panel-200: #e2e7e3; --panel-300: #ccd4cf; --panel-400: #96a39d;
+  --ink: #10201f; --ink-2: #3a4b49; --ink-3: #5b6c69; --ink-4: #84938f; --rule: #d3dad5; --rule-soft: #e6ebe7;
+  --copper: #a44a1c; --copper-deep: #7f3712; --copper-soft: #f8e9df; --on-copper: #fff;
+  --verified: #8f3f16; --verified-soft: #fbe8dc; --verified-fill: #c9672f;
+  --review: #785300; --review-soft: #f8edcb; --review-fill: #bd8a10;
+  --info: #245a86; --info-soft: #e2eef8; --info-fill: #4487bd;
+  --conflict: #a01b32; --conflict-soft: #fae2e5; --conflict-fill: #c22f47;
+  --neutral: #3a4b49; --neutral-soft: #e9eeea; --neutral-fill: #96a39d;
+  --rejected: #5b6c69; --rejected-fill: #75847f;
+  --focus: 0 0 0 2px #fff, 0 0 0 4px #10201f;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fast: 0ms; --slow: 0ms; }
+}

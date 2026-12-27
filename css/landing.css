@@ -1,0 +1,78 @@
+/* The product page. The stage stays put while the text scrolls over it; `data-beat` on .landing says
+   which part of the story is on, and everything on the stage takes its place from that. */
+
+.landing { background: var(--deep); }
+.land-top { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 78px; padding: 0 clamp(20px, 3.4vw, 54px); pointer-events: none; } .land-top > * { pointer-events: auto; } .land-top .brand { font-size: 25px; } .land-top nav { display: flex; align-items: center; gap: 22px; } .land-top nav > a:not(.btn) { text-decoration: none; font-weight: 600; white-space: nowrap; } .land-top nav > a:not(.btn):hover { text-decoration: underline; }
+.landing .btn { min-height: 46px; padding: 0 20px; font-size: 16px; }
+
+.story { position: relative; }
+.story-stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; background: var(--wall); }
+.story-stage .work-stage { z-index: 0; } .story-stage .stage-canvas { transition: opacity 700ms var(--ease); }
+.story-stage .wires { position: absolute; z-index: 5; inset: 0; width: 100%; height: 100%; pointer-events: none; } .story-stage .wire-group.dim { opacity: 0.2 !important; }
+.story-stage .work-free { position: absolute; inset: 9vh 3vw 6vh 48vw; margin: 0; pointer-events: none; }
+.landing[data-beat="ties"] .work-free { inset: 6vh 26vw 4vh 33vw; } .landing[data-beat="conflict"] .work-free { inset: 20vh 35vw 7vh 35vw; } .landing[data-beat="missing"] .work-free { inset: 8vh 30vw 6vh 33vw; }
+.landing[data-beat="arrive"] .stage-canvas, .landing[data-beat="read"] .stage-canvas { opacity: 0.22; }
+
+.beat { position: relative; z-index: 6; height: 150vh; pointer-events: none; } .beat-hero { height: 125vh; margin-top: -100vh; margin-top: -100dvh; } .beat-settled { height: 230vh; }
+.beat-text { position: sticky; top: 0; display: grid; align-content: center; gap: 26px; height: 100vh; width: min(41vw, 660px); padding-left: clamp(20px, 3.4vw, 54px); opacity: 0; translate: 0 26px; transition: opacity 380ms, translate 600ms var(--ease); }
+.landing[data-beat="hero"] .beat-hero .beat-text, .landing[data-beat="arrive"] .beat-arrive .beat-text, .landing[data-beat="read"] .beat-read .beat-text, .landing[data-beat="ties"] .beat-ties .beat-text, .landing[data-beat="conflict"] .beat-conflict .beat-text, .landing[data-beat="missing"] .beat-missing .beat-text, .landing[data-beat="settled"] .beat-settled .beat-text { opacity: 1; translate: none; }
+.landing[data-beat="hero"] .beat-hero :is(a, button) { pointer-events: auto; }
+.landing h1 { font-size: clamp(52px, 6.7vw, 118px); line-height: 0.9; font-stretch: 64%; font-weight: 780; letter-spacing: -0.015em; text-wrap: balance; }
+.beat h2 { font-size: clamp(42px, 5.1vw, 88px); line-height: 0.94; font-stretch: 66%; font-weight: 760; letter-spacing: -0.01em; text-wrap: balance; } .beat .count { color: var(--marker); font-weight: inherit; font-variant-numeric: tabular-nums; }
+.beat p { max-width: 46ch; font-size: clamp(16px, 1.32vw, 20px); line-height: 1.5; color: var(--ink-2); } .beat p.small { font-size: 14.5px; color: var(--ink-3); }
+.beat-hero .beat-text { width: min(52vw, 860px); }
+.beat-ties .beat-text { width: 32vw; } .beat-missing .beat-text { width: 32vw; }
+.beat-conflict .beat-text { width: auto; align-content: start; justify-items: center; gap: 12px; padding: 88px 5vw 0; text-align: center; } .beat-conflict .verdict { max-width: 62ch; min-height: 3em; }
+
+/* Six files. They land askew, square up to be read, and leave when their values have been taken. */
+.files { position: absolute; z-index: 2; inset: 11vh 3.4vw 5vh 46vw; pointer-events: none; }
+.file { position: absolute; left: calc(var(--col) * 33.6%); top: calc(var(--row) * 50.5%); width: 30.4%; opacity: 0; translate: calc(38vw + var(--i) * 3vw) calc(var(--row) * 24vh - 12vh); rotate: 14deg; transition: translate 900ms var(--ease), rotate 900ms var(--ease), opacity 420ms; transition-delay: calc(var(--i) * 70ms); --col: 0; --row: 0; }
+.file:nth-child(3n + 2) { --col: 1; } .file:nth-child(3n) { --col: 2; } .file:nth-child(n + 4) { --row: 1; }
+.file-page { height: 33vh; overflow: hidden; background: #fff; box-shadow: var(--lift); } .file-page .sheet { box-shadow: none; } .file-page img { display: block; width: 100%; } .file-page .read-text { padding: 16px 14px; font-size: 8px; line-height: 1.4; }
+.file > p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 9px; font-size: 14.5px; line-height: 1.25; } .file-count { font-size: 26px; line-height: 0.8; font-stretch: var(--plate); color: var(--marker); opacity: 0; transition: opacity 400ms 700ms; }
+.file .mark { transform: scaleX(0); transform-origin: left; transition: transform 360ms var(--ease); } .file .hit, .file .grid-text .hit > * { background: none; transition: background 300ms 500ms; }
+.landing[data-beat="arrive"] .file { opacity: 1; translate: calc((var(--col) - 1) * -9px) 0; } .landing[data-beat="arrive"] .file:nth-child(1) { rotate: -5deg; } .landing[data-beat="arrive"] .file:nth-child(2) { rotate: 3deg; } .landing[data-beat="arrive"] .file:nth-child(3) { rotate: -2deg; } .landing[data-beat="arrive"] .file:nth-child(4) { rotate: 4deg; } .landing[data-beat="arrive"] .file:nth-child(5) { rotate: -3deg; } .landing[data-beat="arrive"] .file:nth-child(6) { rotate: 5deg; }
+.landing[data-beat="read"] .file { opacity: 1; translate: none; rotate: 0deg; } .landing[data-beat="read"] .file .mark { transform: none; transition-delay: calc(400ms + var(--n) * 55ms); } .landing[data-beat="read"] .file :is(mark.hit, .hit > *) { background: var(--marker); } .landing[data-beat="read"] .file-count { opacity: 1; }
+.landing:is([data-beat="ties"], [data-beat="conflict"], [data-beat="missing"], [data-beat="settled"]) .file { translate: -30vw 0; rotate: -4deg; }
+
+.story-callouts, .story-gaps, .story-versus { position: absolute; z-index: 7; opacity: 0; visibility: hidden; transition: opacity 400ms, visibility 0s 400ms; }
+.landing[data-beat="ties"] .story-callouts, .landing[data-beat="missing"] .story-gaps, .landing[data-beat="conflict"] .story-versus { opacity: 1; visibility: visible; transition: opacity 500ms 260ms; }
+.story-callouts { right: 3vw; top: 0; bottom: 0; width: 21vw; display: grid; align-content: center; gap: 14px; } .story-callouts li { display: grid; gap: 1px; padding: 8px 14px; border-radius: var(--radius); line-height: 1.25; } .story-callouts li.hover { background: rgb(6 33 34 / 0.6); } .story-callouts b { font-size: clamp(28px, 2.7vw, 44px); line-height: 1; font-stretch: 64%; font-weight: 740; justify-self: start; } .story-callouts span { color: var(--ink-2); } .story-callouts small { color: var(--ink-3); } .story-callouts [data-state="conflict"] :is(b, small) { color: var(--conflict); }
+.story-gaps { right: 3.4vw; top: 0; bottom: 0; width: 25vw; display: grid; align-content: center; gap: 26px; } .story-gaps li { display: grid; gap: 12px; padding: 22px 24px; border: 2px dashed var(--info-fill); } .story-gaps b { justify-self: start; font-size: clamp(24px, 2.2vw, 34px); line-height: 1; font-stretch: var(--title); color: var(--info); } .story-gaps p { color: var(--ink-2); }
+.story-versus { inset: 24vh 3.4vw 5vh; display: flex; justify-content: space-between; align-items: center; pointer-events: none; } .story-versus .versus-side { width: 29vw; pointer-events: auto; } .story-versus .rating { font-size: clamp(64px, 8vw, 138px); color: #ffc9cb; transition: color 400ms; } .story-versus .paper-page { height: 27vh; } .story-versus .versus-side { transition: opacity 400ms; }
+
+.land-end { position: relative; z-index: 8; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px; padding: 110px clamp(20px, 3.4vw, 54px) 90px; background: var(--deep); } .land-end h2 { margin-bottom: 18px; font-size: 34px; } .land-end ul { display: grid; gap: 10px; } .land-end li { max-width: 36ch; font-size: 17px; line-height: 1.4; color: var(--ink-2); } .land-start { display: grid; align-content: start; justify-items: start; } .land-start p { margin-bottom: 22px; font-size: 17px; color: var(--ink-2); }
+.land-foot { position: relative; z-index: 8; padding: 0 clamp(20px, 3.4vw, 54px) 46px; background: var(--deep); color: var(--ink-3); font-size: 14px; } .land-foot p { max-width: 92ch; }
+
+/* Small but wide windows keep the side-by-side story, with smaller type. Only upright screens stack it. */
+@media (min-aspect-ratio: 1/1) and (max-width: 1100px), (min-aspect-ratio: 1/1) and (max-height: 640px) {
+  .land-top { height: 60px; } .land-top .brand { font-size: 21px; } .landing .btn { min-height: 40px; padding: 0 14px; font-size: 14.5px; }
+  .beat-text { gap: 16px; padding-top: 48px; } .landing h1 { font-size: clamp(34px, min(6.4vw, 13vh), 90px); } .beat h2 { font-size: clamp(30px, min(5vw, 11vh), 70px); } .beat p { font-size: 14.5px; line-height: 1.42; } .beat p.small { font-size: 13px; }
+  .file > p { font-size: 12px; margin-top: 5px; } .file-page { height: 29vh; } .file-page .read-text { padding: 8px; font-size: 4.5px; } .file-count { font-size: 18px; }
+  .story-callouts { width: 23vw; gap: 2px; padding-top: 52px; } .story-callouts li { gap: 0; padding: 4px 10px; } .story-callouts b { font-size: clamp(20px, 2.7vw, 30px); } .story-callouts span { font-size: 12.5px; line-height: 1.2; } .story-callouts small { font-size: 12px; }
+  .story-gaps { width: 28vw; gap: 14px; padding-top: 52px; } .story-gaps li { gap: 6px; padding: 12px 14px; } .story-gaps b { font-size: 21px; } .story-gaps p { font-size: 13px; line-height: 1.38; }
+  .beat-conflict .beat-text { gap: 6px; padding-top: 60px; } .story-versus { inset: 30vh 3.4vw 3vh; } .story-versus .versus-side { gap: 6px; } .story-versus .rating { font-size: clamp(38px, min(7.4vw, 15vh), 100px); } .story-versus .paper-page { height: 22vh; } .story-versus .paper-cap { font-size: 13px; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  .files { inset: 64px 3.4vw 2vh 46vw; } .file-page { height: 27vh; } .file > p { white-space: nowrap; overflow: hidden; }
+  .story-callouts { padding-top: 58px; } .story-callouts small { display: none; } .story-callouts li { padding-block: 2px; } .story-callouts b { font-size: 20px; }
+  .story-gaps { padding-top: 58px; } .story-gaps li:nth-child(n + 2) p { display: none; } .landing[data-beat="missing"] .work-free { inset: 16vh 34vw 6vh 30vw; }
+  .landing[data-beat="ties"] .work-free { inset: 16vh 28vw 5vh 33vw; }
+}
+@media (max-width: 960px) { .land-end { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 70px 60px; } }
+@media (max-width: 960px) and (max-aspect-ratio: 9999/10001) {
+  .land-top { height: 62px; padding: 0 14px 0 16px; background: linear-gradient(var(--deep), transparent); } .land-top .brand { font-size: 21px; } .land-top .btn { min-height: 44px; padding: 0 12px; font-size: 14.5px; } .land-top nav { gap: 12px; }
+  .beat-text, .beat-hero .beat-text, .beat-ties .beat-text, .beat-missing .beat-text { width: auto; align-content: start; gap: 14px; padding: 84px 20px 0; } .beat-conflict .beat-text { justify-items: start; text-align: left; padding: 84px 20px 0; }
+  .beat-hero .row { flex-wrap: nowrap; gap: 8px; } .beat-hero .btn { padding: 0 13px; font-size: 15px; }
+  .landing h1 { font-size: clamp(46px, 14vw, 84px); } .beat h2 { font-size: clamp(38px, 11vw, 64px); } .beat p { font-size: 16px; }
+  .story-stage .work-free, .landing[data-beat="ties"] .work-free, .landing[data-beat="missing"] .work-free, .landing[data-beat="settled"] .work-free { inset: max(440px, 54vh) 12px 12px; } .landing[data-beat="conflict"] .work-free { inset: 72vh 12px 0; }
+  .files { inset: 40vh 18px 12px; } .file-page { height: 20vh; } .file > p { font-size: 12.5px; } .file .read-text { font-size: 5px; } .file-count { font-size: 20px; }
+  .story-callouts { right: 20px; left: 20px; top: 34vh; bottom: auto; width: auto; grid-template-columns: 1fr 1fr; gap: 4px 12px; } .story-callouts li { padding: 4px 0; } .story-callouts b { font-size: 24px; } .story-callouts small { display: none; } .story-callouts li:nth-child(n + 5) { display: none; }
+  .story-gaps { left: 20px; right: 20px; top: 40vh; bottom: auto; width: auto; gap: 12px; } .story-gaps li { padding: 12px 14px; gap: 4px; } .story-gaps li:nth-child(n + 2) p { display: none; } .landing[data-beat="missing"] .work-free { inset: 70vh 12px 6px; }
+  .story-versus { inset: 31vh 20px auto; gap: 14px; align-items: start; } .story-versus .versus-side { width: calc(50% - 7px); } .story-versus .rating, .story-versus .rating.long { font-size: 15vw; } .story-versus .paper-page { height: 17vh; } .story-versus .btn { padding: 0 10px; font-size: 14px; } .story-versus .paper-cap b { font-size: 13px; }
+  .story-stage .wires { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .landing * { transition-duration: 1ms !important; transition-delay: 0ms !important; } }
+@media print { .story-stage { position: static; } }
+/* The cabinet can stand behind this button in tall windows. */
+.landing .btn-secondary { background: rgb(6 33 34 / 0.82); } .landing .btn-secondary:hover { background: var(--deep); }
